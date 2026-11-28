@@ -11,7 +11,7 @@ class Model:
         self.random_state = random_state
         self.dataset = dataset
         
-        # Cap rows for speed; the CSV uses semicolons and has a header.
+        #Cap rows for speed; the CSV uses semicolons and has a header.
         self.df = pd.read_csv(dataset, sep=";", nrows=300_000)
         
         # This dataset formats timestamps as "dd:mm:yyyy HH:MM:SS.mmm".
