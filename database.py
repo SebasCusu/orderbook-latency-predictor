@@ -1,7 +1,7 @@
 import sqlite3
 import pandas as pd
 
-class Database:
+class Database: #Iniatilizing atributes
     def __init__(self, db_name:str ='my_db.db'):
         self.db_name = db_name
         self.create_table()
@@ -10,6 +10,8 @@ class Database:
         try:
             with sqlite3.connect(self.db_name) as conn:
                 cursor = conn.cursor()
+                # IF NOT EXISTS makes re-initialization harmless.
+                # milliseconds is the latency label for each snapshot.
                 cursor.execute('''CREATE TABLE IF NOT EXISTS orderbook_data (
                             id INTEGER PRIMARY KEY AUTOINCREMENT,
                             bid_volume_1 INTEGER,
@@ -27,7 +29,8 @@ class Database:
             
     def insert_data(self, df: pd.DataFrame, milliseconds: float) -> None:
         try:
-            row = df.iloc[0]  
+            row = df.iloc[0]  # Only the first snapshot row is stored.
+            # Native types: sqlite3 cannot bind numpy.int64 values.
             values = (
                 int(row["bid_volume_1"]), float(row["bid_price_1"]),
                 int(row["ask_volume_1"]), float(row["ask_price_1"]),
